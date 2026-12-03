@@ -17,6 +17,7 @@
       "packages/notify/extensions/pi-notify.ts",
       "packages/custom-response-ws/extensions/pi-custom-response-ws.ts",
       "packages/oai-compact/extensions/pi-oai-compact.ts",
+      "packages/stream-retry/extensions/pi-stream-retry.ts",
       "packages/session-name/extensions/pi-session-name.ts",
       "packages/tool-opt/extensions/pi-tool-opt.ts"
     ],

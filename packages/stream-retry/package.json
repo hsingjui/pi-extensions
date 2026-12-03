@@ -1,0 +1,20 @@
+{
+  "name": "pi-stream-retry",
+  "version": "0.1.0",
+  "description": "Retry idle Pi chat streams before any model output",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "catalog:",
+    "@earendil-works/pi-coding-agent": "catalog:",
+    "@types/node": "^24.9.1",
+    "typescript": "^5.9.3"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/pi-stream-retry.ts"
+    ]
+  }
+}

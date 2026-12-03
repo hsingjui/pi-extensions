@@ -3,7 +3,6 @@ import os from "node:os";
 import path from "node:path";
 import {
   complete,
-  Type,
   type AssistantMessage,
   type Message,
   type ToolCall,
@@ -18,6 +17,7 @@ import {
   getAgentDir,
   convertToLlm,
 } from "@earendil-works/pi-coding-agent";
+import { Type } from "typebox";
 
 const TOOL_NAME = "create_handoff_context";
 
