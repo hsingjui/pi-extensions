@@ -7,6 +7,20 @@ Pi 工具优化扩展。
 - **read 工具增强**：图片方向/缩放等处理
 - **bash 默认超时**：模型未传 `timeout` 时，默认 30 秒；显式传入时以模型为准
 
+## 与其他 `read` 扩展共用
+
+`pi-tool-opt` 默认接管内置 `read`。如果另一个扩展也接管 `read`，可以把下面的配置合并到 `~/.pi/agent/settings.json`（设置了 `PI_CODING_AGENT_DIR` 时使用该目录下的 `settings.json`），然后执行 `/reload` 或重启 Pi：
+
+```json
+{
+  "toolOpt": {
+    "overrideRead": false
+  }
+}
+```
+
+关闭后，`pi-tool-opt` 不再注册 `read`，由另一个扩展或 Pi 内置工具提供；`bash` 默认超时仍然生效。
+
 ## 目录
 
 - `src/`：扩展源码
