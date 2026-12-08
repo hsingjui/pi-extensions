@@ -1,6 +1,6 @@
 # pi-oai-compact
 
-同时接管 `openai-responses` 和 `openai-responses-ws` 的 OpenAI native compaction。HTTP/SSE 通过 Responses compact 请求获取 compact window；WS 由本插件建立独立连接并发送 `compaction_trigger`。两者都把服务端真实结果保存为 Pi 正式 `compaction` entry；其他 API 由 `pi-handoff` 负责策略控制。
+同时接管 `openai-responses` 和 `openai-responses-ws` 的 OpenAI native compaction。HTTP/SSE 通过 Responses compact 请求获取 compact window；WS 由本插件建立独立连接并发送 `compaction_trigger`。两者都把服务端真实结果保存为 Pi 正式 `compaction` entry；其他 API 不由本插件接管。
 
 ## 配置
 
@@ -15,17 +15,11 @@
       "openai/gpt-5.2": { "tokens": 180000 },
       "gpt-*": { "percent": 85 }
     }
-  },
-  "handoff": {
-    "nonResponses": "handoff",
-    "promptThreshold": { "percent": 80 }
   }
 }
 ```
 
 - `oaiCompact.promptThreshold` 和 `modelPromptThresholds` 同时控制 `openai-responses` 的 standalone native compact 与 `openai-responses-ws` 的服务端压缩；默认阈值为 `80%`。
-- `handoff` 配置由 `pi-handoff` 读取，负责其他 API 的压缩策略和阈值。
-- 未找到 `handoff` 配置时，兼容从旧的 `oaiCompact.nonResponses` 和 `oai-compact.json` 读取非 Responses 策略。
 - 旧配置文件 `oai-compact.json` 仍可作为 `oaiCompact` 配置回退来源。
 
 ## 行为

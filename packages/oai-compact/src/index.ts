@@ -170,7 +170,6 @@ function getModelPromptThreshold(
 	);
 }
 
-// 非 Responses 的压缩由 pi-handoff 负责；Responses 的压缩由本插件协调
 async function resolveCurrentModelCompactConfig(ctx: ExtensionContext): Promise<CompactConfig | undefined> {
 	if (!ctx.model) return undefined;
 

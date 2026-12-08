@@ -10,19 +10,10 @@
   },
   "pi": {
     "extensions": [
-      "packages/cc-ui/extensions/pi-cc-ui.ts",
-      "packages/cache-keepalive/extensions/pi-cache-keepalive.ts",
-      "packages/handoff/extensions/pi-handoff.ts",
-      "packages/mystatusline/extensions/pi-mystatusline.ts",
-      "packages/notify/extensions/pi-notify.ts",
       "packages/custom-response-ws/extensions/pi-custom-response-ws.ts",
       "packages/oai-compact/extensions/pi-oai-compact.ts",
       "packages/stream-retry/extensions/pi-stream-retry.ts",
-      "packages/session-name/extensions/pi-session-name.ts",
       "packages/tool-opt/extensions/pi-tool-opt.ts"
-    ],
-    "themes": [
-      "packages/cc-ui/themes"
     ]
   }
 }
