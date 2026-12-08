@@ -9,7 +9,9 @@ Pi 工具优化扩展。
 
 ## 与其他 `read` 扩展共用
 
-`pi-tool-opt` 默认接管内置 `read`。如果另一个扩展也接管 `read`，可以把下面的配置合并到 `~/.pi/agent/settings.json`（设置了 `PI_CODING_AGENT_DIR` 时使用该目录下的 `settings.json`），然后执行 `/reload` 或重启 Pi：
+`pi-tool-opt` 默认接管内置 `read`。在 Pilo SSH 工作区中会自动让出 `read`，保留远端读取和 `bash` 默认超时。
+
+如果还有其他扩展也接管 `read`，可以把下面的配置合并到 `~/.pi/agent/settings.json`（设置了 `PI_CODING_AGENT_DIR` 时使用该目录下的 `settings.json`），然后执行 `/reload` 或重启 Pi：
 
 ```json
 {

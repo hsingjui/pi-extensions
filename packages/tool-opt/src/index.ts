@@ -16,7 +16,8 @@ function shouldOverrideRead(): boolean {
 
 export default async function (pi: ExtensionAPI) {
 	registerBashDefaultTimeout(pi);
-	if (!shouldOverrideRead()) return;
+	// Pilo SSH owns read so file access stays on the remote host.
+	if (process.env.PILO_SSH_WORKSPACE_CONFIG || !shouldOverrideRead()) return;
 
 	const { createReadToolDefinition } = await import("./read-tool.js");
 	pi.registerTool(createReadToolDefinition(process.cwd()));
