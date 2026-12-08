@@ -1,0 +1,29 @@
+{
+  "name": "pi-agy-acp",
+  "version": "0.2.9-pi.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Google Antigravity ACP provider with agy MCP wrapper compatibility",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "catalog:",
+    "@earendil-works/pi-coding-agent": "catalog:",
+    "@types/node": "^24.9.1",
+    "typescript": "^5.9.3"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/pi-agy-acp.ts"
+    ]
+  }
+}

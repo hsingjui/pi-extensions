@@ -10,6 +10,7 @@
   },
   "pi": {
     "extensions": [
+      "packages/agy-acp/extensions/pi-agy-acp.ts",
       "packages/custom-response-ws/extensions/pi-custom-response-ws.ts",
       "packages/oai-compact/extensions/pi-oai-compact.ts",
       "packages/stream-retry/extensions/pi-stream-retry.ts",

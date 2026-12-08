@@ -6,6 +6,7 @@ Pi Coding Agent 个人扩展仓库。
 
 | 包 | 说明 |
 |---|---|
+| `packages/agy-acp` | Google Antigravity ACP provider，兼容 `agy 1.5.26` 的 MCP 工具调用 |
 | `packages/custom-response-ws` | OpenAI Responses WebSocket API 适配器 |
 | `packages/oai-compact` | 压缩优化 |
 | `packages/stream-retry` | Pi 对话流卡住时自动中止，未收到输出则重试一次 |
@@ -20,6 +21,12 @@ pi install git:github.com/hsingjui/pi-extensions
 ```
 
 用 `pi config` 交互式勾选要启用的扩展。
+
+### Antigravity ACP
+
+基于 [`pi-agy-acp` v0.2.9](https://github.com/fdkevin0/pi-agy-acp/tree/3145fc5c46a1079f83bcbbb66fe3c84883505038)。使用前登录本机 `agy`，不要与上游扩展同时启用；无模型时运行 `/agy-acp refresh`。
+
+ACP 数据按实例隔离。默认跳过 agy 审批，Pi/Pilo 的审批不变；设 `PI_AGY_REQUEST_REVIEW=1` 可恢复 agy 审批。
 
 ### 流式重试
 
